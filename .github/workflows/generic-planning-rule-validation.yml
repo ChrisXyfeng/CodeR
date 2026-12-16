@@ -1,0 +1,29 @@
+name: Generic planning rule validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'stat-validation/planning-rules/**'
+      - '.github/workflows/generic-planning-rule-validation.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Record exact checkout and source identities
+        run: |
+          git rev-parse HEAD
+          git hash-object stat-validation/planning-rules/planning_rules.py
+          git hash-object stat-validation/planning-rules/test_planning_rules.py
+          python --version
+      - name: Generic synthetic truth tables and fail-closed tests
+        run: python -B stat-validation/planning-rules/test_planning_rules.py
