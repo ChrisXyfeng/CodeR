@@ -1,0 +1,29 @@
+name: Synthetic design and endpoint validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'stat-validation/design/**'
+      - '.github/workflows/synthetic-design-validation.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.2'
+      - name: Verify original R identity
+        run: test "$(git hash-object stat-validation/design/gr4.R)" = 858a5af9d65669f04dd02a011f3717353d427bd7
+      - name: Known variance OC replay
+        run: Rscript --vanilla stat-validation/design/gr4.R
+      - name: Design and endpoint checks
+        run: Rscript --vanilla stat-validation/design/check.R
+      - name: Record identities
+        run: git hash-object stat-validation/design/*.R
