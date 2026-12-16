@@ -1,0 +1,50 @@
+name: Synthetic binomial numerical validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'stat-validation/binomial/**'
+      - '.github/workflows/synthetic-binomial-validation.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name == 'push' && 'push' || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: stat-validation/binomial
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.2'
+          use-public-rspm: true
+      - name: Verify exact file identities
+        run: python verify_manifest.py
+      - name: Fixed binomial Python
+        run: python reference.py
+      - name: Bayesian operating characteristics Python
+        run: python bayes_reference.py
+      - name: Install independent SciPy reference
+        run: python -m pip install scipy==1.17.0
+      - name: Independent SciPy replay
+        run: python bayes_crosscheck.py
+      - name: Fixed binomial base R replay
+        run: Rscript --vanilla reference.R
+      - name: Bayesian base R replay
+        run: Rscript --vanilla bayes_reference.R
+      - name: Record environment
+        run: |
+          python --version
+          python -c "import scipy; print(scipy.__version__)"
+          Rscript --vanilla -e 'sessionInfo()'

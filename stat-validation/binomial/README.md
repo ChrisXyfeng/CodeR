@@ -1,0 +1,3 @@
+# Synthetic binomial validation
+
+Public compute only. Self-contained illustrative fixed binary benchmark and integer-shape beta-binomial operating-characteristic examples, including two-look early success. No actual clinical observations, project materials, private credentials, private checkout, or hidden data. The example designs are not clinical recommendations and the Bayesian examples are deliberately uncalibrated. Python standard-library computation, independent SciPy and base R replay. MANIFEST.json binds the five numerical scripts to exact Git blob identity. Run the "Synthetic binomial numerical validation" workflow. Logs are public; no patient data or proprietary materials may be added. Qualification and independent scientific review are outside this sandbox.

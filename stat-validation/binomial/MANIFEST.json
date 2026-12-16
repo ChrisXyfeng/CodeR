@@ -1,0 +1,26 @@
+{
+  "schema": "synthetic-binomial-validation-1",
+  "synthetic_only": true,
+  "files": [
+    {
+      "path": "reference.py",
+      "git_blob_sha": "e0034b07b745a605af4a6301ea67089a450dc170"
+    },
+    {
+      "path": "reference.R",
+      "git_blob_sha": "6bc5e775b400ef238f6207cc573bc04d6ce3228a"
+    },
+    {
+      "path": "bayes_reference.py",
+      "git_blob_sha": "2cf675216ca1d6333b591120cd80103255986b49"
+    },
+    {
+      "path": "bayes_crosscheck.py",
+      "git_blob_sha": "bc991499d37af91f561b1e2efe3b246a3b264908"
+    },
+    {
+      "path": "bayes_reference.R",
+      "git_blob_sha": "7232dafc518b800da5987de985b86f2dc25d71a5"
+    }
+  ]
+}
