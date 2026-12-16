@@ -1,0 +1,22 @@
+# Independent base R arithmetic for generic synthetic examples only.
+# No clinical data, estimator qualification or regulatory conclusions.
+w <- c(.5,.3,.2)
+p0 <- c(.1,.3)
+p1 <- c(.25,.5,.625)
+lo <- sum(w[1:2]*p0)
+hi <- lo+w[3]
+risk <- sum(w*p1)
+check <- function(a,b) stopifnot(isTRUE(all.equal(a,b,tolerance=1e-12)))
+check(c(lo,hi),c(.14,.34))
+check(risk-c(hi,lo),c(.06,.26))
+check(sum(w[1:2]*(p1[1:2]-p0))/sum(w[1:2]),.16875)
+observed <- function(p,se,sp) se*p+(1-sp)*(1-p)
+check(observed(.2,.9,.98)-observed(.2,.7,.9),-.024)
+check(sum(c(.2,.8)*c(.2,.8))-sum(c(.8,.2)*c(.1,.5)),.5)
+check(sum(c(.5,.5)*(c(.2,.8)-c(.1,.5))),.2)
+weights <- c(1,1,1,7)
+check(sum(weights)^2/sum(weights^2),25/13)
+check((10-c(12,10.4))/4,c(-.5,-.1))
+check(mean(c("00","11") %in% c("01","10")),0)
+cat("PASS: 9 fixed synthetic R assertion groups\n")
+sessionInfo()
