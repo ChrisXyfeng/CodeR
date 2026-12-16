@@ -1,0 +1,11 @@
+# Independent base R synthetic replay, not an estimator qualification.
+eq <- function(a,b) stopifnot(isTRUE(all.equal(a,b,tolerance=1e-12)))
+ppv <- function(se,sp,p) se*p/(se*p+(1-sp)*(1-p))
+eq(ppv(.9,.9,.1),.5);eq(ppv(.9,.9,.01),1/12)
+eq(c(90/91,81/171),c(90/91,9/19))
+tab <- matrix(c(90,90,1,81),nrow=2,byrow=TRUE)
+w <- tab/c(1,.1)
+eq(c(w[1,1]/sum(w[,1]),w[2,2]/sum(w[,2])),c(.9,.9))
+eq(mean(c(.95,.75)),.85);eq(sum(c(.95,.60)*c(.9,.1)),.915);eq(mean(c(.95,.60)),.775)
+eq(c(90/100,90/120),c(.9,.75))
+cat("PASS independent base R diagnostic and composition replay\n")
