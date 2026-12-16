@@ -1,0 +1,32 @@
+name: Synthetic causal core numerical validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'stat-validation/causal-core/**'
+      - '.github/workflows/synthetic-causal-core-validation.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.2'
+      - name: Verify original R identities
+        run: |
+          test "$(git hash-object stat-validation/causal-core/longitudinal.R)" = 4c38572cfda7d266bacf99541b9cecbe8970b247
+          test "$(git hash-object stat-validation/causal-core/point.R)" = 3eb87ae76074a93197f70250dbf4c4c207d13bda
+          test "$(git hash-object stat-validation/causal-core/stacked.R)" = 026ae34c38b09f478afce4546da56b4b26054b0c
+      - name: Point treatment and stacked IF reference
+        run: Rscript --vanilla stat-validation/causal-core/check.R stat-validation/causal-core/point.R stat-validation/causal-core/stacked.R
+      - name: Longitudinal synthetic 20000 cohorts
+        run: Rscript --vanilla stat-validation/causal-core/longitudinal.R
+      - name: Record identities
+        run: git hash-object stat-validation/causal-core/*.R
