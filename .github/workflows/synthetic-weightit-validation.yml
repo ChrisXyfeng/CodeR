@@ -1,0 +1,37 @@
+name: Synthetic WeightIt upstream validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'stat-validation/weightit/**'
+      - '.github/workflows/synthetic-weightit-validation.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.2'
+      - name: Install and record exact upstream package
+        shell: Rscript {0}
+        run: |
+          options(repos=c(CRAN="https://cran.r-project.org"))
+          install.packages("WeightIt",type="binary",dependencies=NA)
+          stopifnot(as.character(packageVersion("WeightIt"))=="2.2.0")
+          print(installed.packages()[,c("Package","Version","Built")])
+      - name: Verify prior reference identity
+        shell: bash
+        run: test "$(git hash-object stat-validation/weightit/weightit_reference.R)" = 57cdfa3a8ca1fa61d117b42a2976cdef8dd34a88
+      - name: WeightIt formula replay
+        run: Rscript --vanilla stat-validation/weightit/weightit_reference.R
+      - name: WeightIt estimated-weight variance reference
+        run: Rscript --vanilla stat-validation/weightit/variance_reference.R
+      - name: Record identities
+        run: git hash-object stat-validation/weightit/weightit_reference.R stat-validation/weightit/variance_reference.R
