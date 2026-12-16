@@ -1,0 +1,27 @@
+name: Synthetic feasibility diagnostic validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'stat-validation/feasibility/**'
+      - '.github/workflows/synthetic-feasibility-validation.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.2'
+      - name: Base R fixed synthetic fixture
+        run: Rscript --vanilla stat-validation/feasibility/reference.R
+      - name: Record environment and source identity
+        run: |
+          git hash-object stat-validation/feasibility/reference.R
+          Rscript --vanilla -e 'sessionInfo()'
