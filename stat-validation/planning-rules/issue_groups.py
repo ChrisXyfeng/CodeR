@@ -1,6 +1,7 @@
 """Generic lossless review grouping. No decisions, no private domain rules."""
 import hashlib
 import json
+import re
 from planning_rules import require, identifier
 
 VERSION="1.0"
@@ -25,7 +26,7 @@ def group_issues(scope, issues):
     waive, authorize or redefine the underlying issues.
     """
     require(isinstance(scope,dict) and bool(scope) and len(scope)<=16
-            and all(identifier(k) and identifier(v) for k,v in scope.items()),"invalid scope")
+            and all(identifier(k) and isinstance(v,str) and re.fullmatch(r'[A-Za-z0-9_-]{1,64}',v) for k,v in scope.items()),"invalid scope")
     require(isinstance(issues,list) and len(issues)<=10000,"invalid issue list")
     buckets={};seen=set()
     for row in issues:

@@ -43,6 +43,9 @@ class Groups(unittest.TestCase):
         a=[issue("1",affected=["B","A"]),issue("2",key="other",p="FOCUSED"),issue("3")]
         self.assertEqual(group_issues(SCOPE,a),group_issues(SCOPE,list(reversed(a))))
 
+    def test_opaque_scope_ids(self):
+        self.assertEqual(group_issues({'project':'123','claim':'_C'},[issue('1')])['issue_count'],1)
+
     def test_empty(self):
         self.assertEqual(group_issues(SCOPE,[])["groups"],[])
 
