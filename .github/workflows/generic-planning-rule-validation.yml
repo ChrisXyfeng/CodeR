@@ -45,3 +45,9 @@ jobs:
           git hash-object stat-validation/planning-rules/test_issue_groups.py
       - name: Lossless scoped issue grouping
         run: python -B stat-validation/planning-rules/test_issue_groups.py
+      - name: Record fact assertion source identities
+        run: |
+          git hash-object stat-validation/planning-rules/fact_assertions.py
+          git hash-object stat-validation/planning-rules/test_fact_assertions.py
+      - name: Byte-bound fact assertion and conflict regression
+        run: python -B stat-validation/planning-rules/test_fact_assertions.py
