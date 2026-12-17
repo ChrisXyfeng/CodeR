@@ -61,3 +61,9 @@ jobs:
           python -m pip freeze
       - name: Synthetic document projection and locator regression
         run: python -B stat-validation/planning-rules/test_document_projection.py
+      - name: Record evidence navigation identities
+        run: |
+          git hash-object stat-validation/planning-rules/evidence_navigation.py
+          git hash-object stat-validation/planning-rules/test_evidence_navigation.py
+      - name: Synthetic evidence navigation regression
+        run: python -B stat-validation/planning-rules/test_evidence_navigation.py
