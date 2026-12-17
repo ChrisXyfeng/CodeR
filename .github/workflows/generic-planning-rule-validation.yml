@@ -51,3 +51,13 @@ jobs:
           git hash-object stat-validation/planning-rules/test_fact_assertions.py
       - name: Byte-bound fact assertion and conflict regression
         run: python -B stat-validation/planning-rules/test_fact_assertions.py
+      - name: Install pinned document readers
+        run: python -m pip install -r stat-validation/planning-rules/document-requirements.txt
+      - name: Record document projection source identities
+        run: |
+          git hash-object stat-validation/planning-rules/document_projection.py
+          git hash-object stat-validation/planning-rules/test_document_projection.py
+          git hash-object stat-validation/planning-rules/document-requirements.txt
+          python -m pip freeze
+      - name: Synthetic document projection and locator regression
+        run: python -B stat-validation/planning-rules/test_document_projection.py
