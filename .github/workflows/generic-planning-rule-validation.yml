@@ -39,3 +39,9 @@ jobs:
           git hash-object stat-validation/planning-rules/test_evidence_roles.py
       - name: Independent evidence-role aggregation
         run: python -B stat-validation/planning-rules/test_evidence_roles.py
+      - name: Record issue grouping source identities
+        run: |
+          git hash-object stat-validation/planning-rules/issue_groups.py
+          git hash-object stat-validation/planning-rules/test_issue_groups.py
+      - name: Lossless scoped issue grouping
+        run: python -B stat-validation/planning-rules/test_issue_groups.py
