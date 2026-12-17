@@ -27,3 +27,9 @@ jobs:
           python --version
       - name: Generic synthetic truth tables and fail-closed tests
         run: python -B stat-validation/planning-rules/test_planning_rules.py
+      - name: Record review-priority source identities
+        run: |
+          git hash-object stat-validation/planning-rules/review_queue.py
+          git hash-object stat-validation/planning-rules/test_review_queue.py
+      - name: Cross-archetype synthetic review priority
+        run: python -B stat-validation/planning-rules/test_review_queue.py
