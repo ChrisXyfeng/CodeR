@@ -1,0 +1,30 @@
+name: Public synthetic rate checks
+on:
+  push:
+    branches: [validation/synthetic-rate-checks]
+    paths:
+      - 'validation/synthetic-rate-checks/**'
+      - '.github/workflows/public-synthetic-rate-checks.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic-R:
+    if: github.repository == 'ChrisXyfeng/CodeR' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout public source at event SHA
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify identity and run base R
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          if ! command -v Rscript >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends r-base-core
+          fi
+          sha256sum validation/synthetic-rate-checks/checks.R
+          Rscript --vanilla validation/synthetic-rate-checks/checks.R
