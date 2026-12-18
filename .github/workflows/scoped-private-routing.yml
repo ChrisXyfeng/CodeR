@@ -1,0 +1,86 @@
+name: Scoped private routing trial
+on:
+  push:
+    branches:
+      - 'validation/native-router-20261218'
+permissions:
+  contents: read
+jobs:
+  route:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [1, 2, 3]
+    steps:
+      - name: Run pinned routing and seal receipt
+        shell: bash
+        env:
+          SLOT: ${{ matrix.slot }}
+          KB_TOKEN: ${{ secrets.RWS_KB_TOKEN }}
+          PROJECT_TOKEN: ${{ secrets.RWS_PROJECT_TOKEN }}
+        run: |
+          umask 077
+          scratch="$(mktemp -d)"
+          trap 'rm -rf -- "$scratch"' EXIT
+          fail() { printf '%s\n' "$1"; exit 1; }
+          [[ -n "$KB_TOKEN" ]] || fail 'PRIVATE_KB_READ_CREDENTIAL_MISSING'
+          project_token="${PROJECT_TOKEN:-$KB_TOKEN}"
+          clone_at() {
+            local name="$1" sha="$2" dest="$3" tok="$4" auth
+            auth="$(printf 'x-access-token:%s' "$tok" | base64 -w0)"
+            git init --quiet --template= "$dest" >/dev/null 2>&1 || return 1
+            GIT_TERMINAL_PROMPT=0 GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" git -C "$dest" fetch --no-tags --quiet "https://github.com/$name.git" "$sha" >/dev/null 2>&1 || return 1
+            git -C "$dest" checkout --quiet --detach FETCH_HEAD >/dev/null 2>&1 || return 1
+            [[ "$(git -C "$dest" rev-parse HEAD)" == "$sha" && "$(git -C "$dest" rev-parse --is-shallow-repository)" == false && -z "$(git -C "$dest" status --porcelain)" ]]
+          }
+          kb=5f0ff0d475848acef33e6b5a3f0aa3c084297b33
+          proj=35861d0e57cd24b862b40acd0501c648383043c9
+          clone_at ChrisXyfeng/rws-competency "$kb" "$scratch/kb" "$KB_TOKEN" || fail 'PRIVATE_KB_CHECKOUT_FAILED'
+          clone_at ChrisXyfeng/RWS "$proj" "$scratch/projects" "$project_token" || fail 'PRIVATE_PROJECT_CHECKOUT_FAILED'
+          unset KB_TOKEN PROJECT_TOKEN project_token
+          [[ "$(git -C "$scratch/kb" rev-parse HEAD:skills/rws-master/master.py)" == e061d5cc30db8f0db1ea136f13088053dc669375 ]] || fail 'PRIVATE_MASTER_IDENTITY_MISMATCH'
+          case "$SLOT" in 1) id=D34;; 2) id=D45;; 3) id=D1;; *) fail 'INVALID_SLOT';; esac
+          input="$scratch/projects/projects/gba-drug-device-connect/rare-disease-rwe-registration/native-router/$id"
+          mkdir "$scratch/work" "$scratch/out"
+          cp -- "$input/metadata.json" "$input/assess.json" "$scratch/work/" >/dev/null 2>&1 || fail 'PRIVATE_INPUT_NOT_FOUND'
+          cat > "$scratch/recipient.pem" <<'TRANSIT_CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEHTCCAoWgAwIBAgIUX+JG4wvUUx1tiNGuocMCGFCone4wDQYJKoZIhvcNAQEL
+          BQAwHjEcMBoGA1UEAwwTUnVuIFJlY2VpcHQgVHJhbnNpdDAeFw0yNjEyMTgwNjI4
+          MTJaFw0yNjEyMjAwNjI4MTJaMB4xHDAaBgNVBAMME1J1biBSZWNlaXB0IFRyYW5z
+          aXQwggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGKAoIBgQDr/QLwUZ39xc7yZbGx
+          h4K/Ri3UOHSG1a8ffU/onEVannducELUjkkLYk7AzarHApaxBwydTVE5aor89SKe
+          eG7WXtsuXi9f80bEy8wqcHiFm/nBE07vqRzYN6PB7z/y8X6l2RM2qKw+As5TJvOd
+          3+Yixqjnw9aTwgZtG7/3cQ23YJTPmyGo4BZggsA8RpHxXQxmVY11FR9qIQNsisKc
+          EF5h7dNclDv5Vc1S6sSNoZmPrX9CmzGUK5tIB5AWSkwWRmB5WL0mQ+hIdWcr0RPq
+          NE8e97KKYlBpKVYfrN1dyOtgKkMUcit7d2mucF2F47vAHUAJgEN0U6RA/EJjRMZz
+          2TcEvfODUH+5P9QCrhZHWU3cQi0st1Ts6VyNpCk55BGziO5G81Zrhh9DfD0Ig1Qh
+          /9ZXGwODDa5tbPIUc7O2S5ZDhBD5FDJFAUR+1/NuigQCGd/5bf46N2ciydf1gjBv
+          GOcmJvxSVioukHsNhD9xdPqM6eDx+rlC1KZ655sRfVPBImkCAwEAAaNTMFEwHQYD
+          VR0OBBYEFDLG21rbFCLpigIiJnFGVYKA/XKDMB8GA1UdIwQYMBaAFDLG21rbFCLp
+          igIiJnFGVYKA/XKDMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggGB
+          ACVb0X7hoBQoL828TelMRK0tIZG+/A3pZSMZYWxpyfKhlOEsGlhmTdG4Gb+Z4dgw
+          lWFQZTmAVQqA0F/Gd1Gj80w2iAXXXkHAUFK9XAyOBGV6SsxbgrhCyDA7rBhsJypn
+          4WMI/LPas5QyfQN/HNvxBaUmZ1AbeZJqprV8NDl4V4E514fh0DABFvvP3xxiYbsr
+          9F7yWdK8gdbleJrFJvQ+f9wYOYMHUXmqYneldohj0FYEPw7L6FcMT3zphmS0NdDd
+          PzvM4suSoEz+WH7E9z9TZanltipfpavuag+REKNjd5DZL6KcWs3KTqpEEc/Z7TfS
+          hISATw1FdV64Cli2ao9y+6QFk/6kyAuNUgECt+O1avPxYlGTHgfdJEas7KQ17zJF
+          1ca0PJZW7MZSmfzHIIb61Mu4lL+Qt6YbvQWTkFoZZuWBjzmrbMbBU4zqse5xCk+v
+          fjQnzaAZixRR1/j+ZawfnJUuPlt/IwQe1t3WNsCwsJIEgbiCCSLagU8ussygY/p4
+          HQ==
+          -----END CERTIFICATE-----
+          TRANSIT_CERT
+          rc=0
+          (cd "$scratch/kb"; python3 -B skills/rws-master/master.py --workspace "$scratch/work" --request assess.json --commit "$kb") > "$scratch/out/stdout.json" 2> "$scratch/out/stderr.txt" || rc=$?
+          printf '%s\n' "$rc" > "$scratch/out/exit-code.txt"
+          printf '%s\n' "$id" > "$scratch/out/case.txt"
+          printf '%s\n' "$kb" > "$scratch/out/checkout-sha.txt"
+          printf '%s\n' "$GITHUB_RUN_ID" > "$scratch/out/actions-run.txt"
+          (cd "$scratch/work"; sha256sum metadata.json assess.json) > "$scratch/out/input-sha256.txt"
+          tar -C "$scratch/out" -czf "$scratch/receipt.tgz" . 2>/dev/null || fail 'PACKAGING_FAILED'
+          openssl cms -encrypt -binary -aes-256-gcm -outform DER -in "$scratch/receipt.tgz" -out "$scratch/receipt.der" "$scratch/recipient.pem" 2>/dev/null || fail 'ENCRYPTION_FAILED'
+          base64 -w80 "$scratch/receipt.der" | sed 's/^/SEALED_RECEIPT: /'
+          if [[ "$rc" != 0 ]]; then fail 'NATIVE_ROUTER_NONZERO_RECEIPT_SEALED'; fi
+          printf '%s\n' 'NATIVE_ROUTER_RETURNED_RECEIPT_SEALED'
