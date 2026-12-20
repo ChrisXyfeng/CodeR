@@ -32,3 +32,13 @@ print(data.frame(arm=names(m),N=as.integer(nt[names(m)]),mean=as.numeric(m)))
 print(data.frame(estimate=est,se=se,ci_lo=est-z*se,ci_hi=est+z*se,p_one_sided=pnorm(est/se,lower.tail=FALSE)))
 cat("Historical arm descriptive only; fixed-weight OC is design stress test, not primary inference.\n")
 print(sessionInfo())
+
+dir.create("stat-validation/pdc-normal/out", showWarnings=FALSE)
+out <- "stat-validation/pdc-normal/out"
+write.csv(a,file.path(out,"analysis.csv"),row.names=FALSE)
+write.csv(g,file.path(out,"oc.csv"),row.names=FALSE)
+write.csv(data.frame(n_per_arm=n,power=power_n(n),prior_n_power=power_n(n-1)),file.path(out,"sample_size.csv"),row.names=FALSE)
+write.csv(data.frame(arm=names(m),N=as.integer(nt[names(m)]),mean=as.numeric(m)),file.path(out,"TFL1.csv"),row.names=FALSE)
+write.csv(data.frame(estimate=est,se=se,ci_lo=est-z*se,ci_hi=est+z*se,p_one_sided=pnorm(est/se,lower.tail=FALSE)),file.path(out,"TFL2.csv"),row.names=FALSE)
+capture.output(sessionInfo(),file=file.path(out,"sessionInfo.txt"))
+print(tools::md5sum(list.files(out,full.names=TRUE)))

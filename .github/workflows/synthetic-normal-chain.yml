@@ -20,3 +20,9 @@ jobs:
         with:
           r-version: '4.5.2'
       - run: Rscript --vanilla stat-validation/pdc-normal/normal_chain.R
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-normal-chain
+          path: stat-validation/pdc-normal/out/
+          if-no-files-found: error
+          retention-days: 7
