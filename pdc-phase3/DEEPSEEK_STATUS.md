@@ -57,6 +57,13 @@
 - **独立下游执行（同执行者新实现）**：alidation/phase3-wp6/independent_downstream/（rws-competency e9f20b4）——仅读冻结 Q2-R12 HANDOFF/source.csv，独立编写 R 实现；N=16 E=5 O=7 U=4，界 [0.3125,0.5625]，完整可判定 0.4167 (95%CI 0.1517–0.7233)；10/10 负例通过；事后与历史 author reference Y 16/16 一致。**仍非第二独立 AI 上下文 → "独立上下文" OPEN。**
 - 记录更新：udit/pdc/phase3/WP6_STATISTICAL_VALIDATION.md @ 41ac106。
 
+
+## 阻断证据（round 2 实测）
+
+- POST /repos/ChrisXyfeng/CodeR/actions/workflows/461870022/dispatches（ref=pdc-phase3-deepseek）→ **403 Resource not accessible by personal access token**
+- POST /repos/ChrisXyfeng/CodeR/forks → **403 Resource not accessible by personal access token**
+- push 含 .github/workflows/* 的提交 → **remote rejected: refusing to allow a Personal Access Token to create or update workflow ... without workflow scope**
+→ GitHub Actions 在线运行归档、fork/PR 路径本轮均不可用（token 无 workflow/Actions 写权限；有 admin/push 但只限仓库内容）。
 ## 下一步（需他人/授权）
 
 1. 具名专业人员复核六资源与 20 母版（解除 CONDITIONAL_CLOSE）。
