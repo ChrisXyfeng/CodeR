@@ -109,3 +109,13 @@
 - 更新 `audit/pdc/PDC_FINAL_REPORT.md`（追加 Phase III 执行状态节）、`audit/pdc/OPEN_ISSUES.csv`（+6 行：PDC-R3-HUMAN/MAJOR/ACTIONS/CN/PROJECT/DOWNSTREAM）、`audit/pdc/VALIDATION_RECEIPT.json`（新增 phase_iii 节）。
 - 提交 `ebbda39`（rws-competency）；行尾已统一 LF；回归 24/24 PASS。
 - canonical 状态：**CONDITIONAL GO（受控内部）**；T2=72/T3=23/T4-T5=0；阻断：人类签审、中国官方原文、项目授权、Actions scope、minor 残留。
+
+
+## Round 6（minor / 占位符收尾）
+
+- CQ100 §4 质量目标表补全列（数据来源/责任/报告路径）+ 逐行项目阈值，满足 final-check 条件。
+- CQ011 Step 4 回显 ESS 报告时点（prior/posterior）。
+- 六项资源版本号标签统一为最新（v0.4/v0.5）；CQ128/CQ080 LF 规范化。
+- **CQ011/CQ100 final-check 的"PASS WITH CONDITION"条件已处理**。
+- 提交：`f63d913`(CQ100 表) `d7f4348`(CQ011 step4) `24b81ab`(版本号)。
+- 残余：CQ011 余 minor 笔记；CQ100 个别行阈值仍待项目填；**人类专业复核 OPEN**。
