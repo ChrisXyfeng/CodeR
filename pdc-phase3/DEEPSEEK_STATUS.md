@@ -274,3 +274,8 @@
 - WP5：P5-SCI-EXT OPEN（Astra Extra High 建议）；P5-PLATFORM PARTIAL_OPEN；P5-FINAL-HUMAN OPEN；P5-LEGACY RETAINED；6 项范围 OPEN。
 - WP6：50/50 PASS（WP6 回归）；24/24 ALL PASS（Phase III）；R 4.6.0 3 脚本 exit 0。
 - 资格：CONDITIONAL（内部/合成）；NO V1.0；T 不变；具名批准 0。
+
+### Phase VI final commits
+- rws-competency `validation/pdc-phase6-deepseek-20261221`: `3aeb02e` WP1 → `f5b1134`/`45db381`/`28e9807` WP3 → `dbcb6a1` WP2 → `ecf0afd` WP5/WP6 → `6d2230e` canonical → `b06195f` → `81a4cc1` WP1 addendum (HEAD).
+- RWS `validation/pdc-phase6-deepseek-20261221`: `dd5ddf3` → `f331c0e` merges → `8fd2b9d` WP4 Phase VI prep (HEAD).
+- Final regressions: WP6 50/50 PASS; Phase III 24/24 ALL PASS; R 4.6.0 3 scripts exit 0.
