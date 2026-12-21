@@ -160,3 +160,11 @@
 - `EXTERNAL_BORROWING_DECISION_RULES.json` 从 v0.3 → v0.5，与 md 同步：11 gates（增 prior-data conflict 可操作规则、borrowing cap 规则、ESS 类别+时点、正值性诊断、OC 门控范围、route 去重）、hard rules 增 8 条；提交 `c7f05c8`。
 - 远端证据核查：rws-competency 27 个文件 + RWS 5 个 + CodeR 3 个 = 35 文件全部在远程分支可读。
 - 回归 24/24 PASS。
+
+
+## Round 12（六项缺口状态更新 → CONDITIONAL_CLOSE_AI_REVIEWED）
+
+- `audit/pdc/OPEN_ISSUES.csv` 六行 PDC-ASTRA-10/40/42/44/64/69 状态 OPEN → **CONDITIONAL_CLOSE_AI_REVIEWED**（三轮独立 AI 复核完成；人类专业复核仍 OPEN）。
+- WP9 报告 + canonical VALIDATION_RECEIPT 同步记录。
+- 提交：`6e83ad6` `98a8a40`(LF) `8a0602c`。
+- 状态汇总：CONDITIONAL_CLOSE_AI_REVIEWED ×6；BLOCKED ×3（Actions、CN原文、项目授权）；其余 HISTORICAL。
