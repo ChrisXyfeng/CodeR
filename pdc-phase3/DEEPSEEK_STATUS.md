@@ -135,3 +135,13 @@
 - CQ128：§3.2 培训步骤标为"再培训"（起点培训已在第1步门控）；§3.2 第10步"末次访视"加条件（仅前瞻/登记；回顾性=最后数据截止）。
 - CQ100/CQ083：过时的"仍 OPEN"状态行更新为已修（C-04 已解、F3/F5/F6/F7/F8/F9 已修）。
 - 提交：`32ec57d` `e48d18e`；回归 24/24 PASS。
+
+
+## Round 9（独立数值重算与仲裁）
+
+- 子代理 indep-recalc-wp6 独立重算 WP6 Case B 提出异议；主会话用**暴力枚举精确积分**（枚举 yt,yc∈0..60，integrate）仲裁：
+  - NULL zero 精确 0.02416（作者 0.029 ✓）；fixed 无漂移 0.01497（0.017 ✓）；fixed +0.10 漂移 0.0722（0.068 ✓）；ALT zero 0.19764（0.202 ✓）。
+  - **作者数字正确；子代理引擎自检锚点=1.000（应 0.5）存在缺陷**（其 ALT=0.000 与 exact 0.198 相差 40+ MCSE）。
+- 证据存 `validation/phase3-wp6/independent_recalc_r9/`（VERDICT.md、RECALC.md、caseB_indep.R、brute_force_exact.R）；WP6 记录加仲裁节。
+- Case A 未被重算（仍为作者自测）；独立 **模型** 复核仍 OPEN。
+- 提交：`c386cd2` `0328b77`。
