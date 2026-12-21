@@ -235,3 +235,9 @@
 - 子代理 `indep-check-wp7` 只读 WP7 记录 + SKILL.md → **PASS**：六组修复全部实际存在（Capacity check、路径/锚点、DERIVE reviewed_version_hash、变更可见性、RESUME 字段、文档三链接）；"Pure Skill: no Router, CLI, Python or R required" 逐字保留未被矛盾；无 vendor 假设；单一 Master；无 overreach。
 - 主会话重跑 regression_master_check.js → 24/24 PASS 复核（exit 0）。
 - 提交 `b339ed3`；存档 `audit/pdc/phase3/WP7_INDEPENDENT_CHECK.md`。
+
+
+## Round 22（WP5 独立 AI 检查）
+
+- 子代理 `indep-check-wp5` 只读 KL003/Impella 两稿 → **SOUND**（无错误，Minor 措辞：KL003 标题"独立评价"易误读、Impella 应按适应症细分、"一级召回"待核）。
+- 存档 RWS `Project/TEBAO/pdc-phase3/WP5_INDEPENDENT_CHECK_KL003_IMPELLA.md`（RWS `39b8f30`）；WP9 报告记录。
