@@ -241,3 +241,10 @@
 
 - 子代理 `indep-check-wp5` 只读 KL003/Impella 两稿 → **SOUND**（无错误，Minor 措辞：KL003 标题"独立评价"易误读、Impella 应按适应症细分、"一级召回"待核）。
 - 存档 RWS `Project/TEBAO/pdc-phase3/WP5_INDEPENDENT_CHECK_KL003_IMPELLA.md`（RWS `39b8f30`）；WP9 报告记录。
+
+
+## Round 23（WP8 独立 AI 复核）
+
+- 子代理 `indep-check-wp8` 独立重算：43 重复组、84 archive 候选、全 HOLD、**删除 0**、53 cited / 31 uncited、独立引用复查 107 hits → **PASS**。
+- 主会话复核：基线后 68 提交、deleted files = 0。
+- 提交 `22c8bb3`；存档 `validation/phase3-wp8/WP8_INDEPENDENT_CHECK.md`。
