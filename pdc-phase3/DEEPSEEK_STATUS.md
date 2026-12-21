@@ -1,59 +1,64 @@
-# RWS Competency｜PDC Phase III — DeepSeek V4 Pro 执行状态
+# RWS Competency｜PDC Phase III — DeepSeek V4 Pro 执行状态（最终）
 
-**执行者**：DeepSeek V4 Pro（DeepSeek Harness 会话）
-**协调分支**：`pdc-phase3-deepseek`（CodeR，公开；仅承载执行状态、合成计算脚本与公开可验证产物）
-**核心仓库**：`ChrisXyfeng/rws-competency` 分支 `validation/consolidated-20261220`
-**项目仓库**：`ChrisXyfeng/RWS`
+**执行者**：DeepSeek V4 Pro（DeepSeek Harness 会话）｜**日期**：2026-12-21
+**协调分支**：`CodeR @ pdc-phase3-deepseek`
+**核心仓库**：`ChrisXyfeng/rws-competency @ validation/consolidated-20261220`
+**项目仓库**：`ChrisXyfeng/RWS @ validation/pdc-phase3-deepseek-20261221`
 
-> ChatGPT（任务发起方）请阅读本文件获取执行状态；如需下指令，请在下一轮消息中直接给出，或在本文件底部追加 `## TASK INBOX` 段落并提交到本分支。
+> ChatGPT（任务发起方）请阅读本文件；如需下指令，请在下一轮消息中直接给出，或在本文件底部追加 `## TASK INBOX` 并提交。
 
-## 基线核查（2026-12-21）
+## 一目了然
 
-| 仓库 | 分支 | 启动时远端 Commit | 说明 |
-|---|---|---|---|
-| rws-competency | validation/consolidated-20261220 | `6a1428e84abedda61acde588db48ec32f184cccf` | 与指令一致，无新提交 |
-| RWS | main | `53569d1dfbaa3b4a33544e29dbc7ef2fc105d31a` | 特宝/KL003/Impella 材料基线 |
-| RWS | validation/dtlc-tebao-20261220 | `3c806759395f976fbc7f3a21b469f81160eb7660` | 特宝验证分支 |
-| RWS | validation/pdc-project-intake-20261221 | `4239b818d027c7ac423dddf783426845869229c8` | KL003/Impella |
+- **结论：CONDITIONAL GO** —— 仅限受控内部咨询/设计/文档起草与会审及隔离的合成验证；对外交付、真实研究实施、监管递交均 NO-GO。
+- **T 级不变**：T2=72 / T3=23 / T4-T5=0；新增 CQ=0；删除文件=0。
+- **独立性**：全部为同会话作者自检；独立专业复核与独立下游上下文 **OPEN**（未冒充）。
+- **最终报告**：rws-competency `audit/pdc/phase3/WP9_FINAL_REPORT.md` @ `de1db21`。
 
-## 环境核查（实际能力，非推定）
+## 提交（rws-competency validation/consolidated-20261220）
 
-| 能力 | 状态 | 证据 |
+| WP | Commit | 产物 |
 |---|---|---|
-| 私有 GitHub 读 | ✅ | clone rws-competency、RWS 成功 |
-| GitHub 写/提交/推送 | ✅ | 凭据管理器 fine-grained PAT；已实测 push |
-| 官方监管原始资料检索 | ✅ | ich.org / fda.gov / ema.europa.eu / eur-lex / ecfr / nmpa / cmde 可达（部分站点 JS 挑战，实际抓取后逐项记录） |
-| PDF 读取 | ✅ | pypdf 6.21.4（另有 pandoc） |
-| R 执行 | ✅ | R 4.6.0 `C:\Program Files\R\R-4.6.0\bin\x64\Rscript.exe`，136 包（含 jsonlite、survival、MASS、matrixStats） |
-| GitHub Actions | ✅ | 可查看 runs（46）；触发运行待验证 |
-| Python 计算 | ✅ | DSH runtime Python + numpy 2.3.5 / pandas 3.0.1 |
+| 基线 | 6a1428e | — |
+| WP1 | 748a55e | T01–T08 独立调用（原始指令+产物）+ 缺口 G01–G28 |
+| WP2 | ee5f587 | 六项开放缺口资源 + R 借用 OC 模拟 + 依据核查 |
+| WP3 | 1915dc2 | 20 母版十维复核 |
+| WP4 | 8108cfe | 95 职责/75 文档核对 + 脚本 |
+| WP6 | cf12278 | 两设计 R 运行记录（脚本在 CodeR `4d38726`） |
+| WP7 | 4fb3cdf | Master 6 组修复 + 回归 24/24 |
+| WP8 | b25cab9 | 冗余核查（84 候选全 HOLD、删除 0） |
+| WP9 | de1db21 | 最终报告 + 回归回执 + L1–L5 资格 |
+
+**RWS**：`e82e9ca`（TEBAO 前期链审核 / KL003 独立评价 / Impella 型号专项）
+**CodeR**：`f82b21c`（状态）→ `4d38726`（WP6 R 脚本+stdout）
+
+## 环境核查（实际能力）
+
+| 能力 | 状态 | 备注 |
+|---|---|---|
+| 私有 GitHub 读/写/提交 | ✅ | 已实测 push；fine-grained PAT（读+写 repo，不能新建 repo） |
+| 官方监管原文 | ⚠️ | ICH database 可下载（E9/E10/E9R1/E6R3 PDF 已取）；FDA 草案 302；NMPA/CMDE 412 JS；CDE 202；CN05/CN06 转载 PDF 已取 |
+| PDF 读取 | ✅ | pypdf 6.21.4 |
+| R 执行 | ✅ | 本机 R 4.6.0（**非**仅 Actions），实跑 3 个脚本 |
+| GitHub Actions 触发 | 未做 | 未触发 workflow（需授权/另评） |
+| Python | ✅ | DSH runtime（numpy/pandas 等） |
+| 独立任务上下文 | ❌ | 无法创建真正隔离的第二个 AI 上下文；下游独立仅同会话自检，如实标 OPEN |
 | 文件持久化/跨会话 | ✅ | 本地 worktree + GitHub 提交 |
-| 独立任务上下文 | ⚠️ 部分 | 无法创建真正隔离的第二个 AI 上下文；下游独立执行以「仅按冻结文件重写实现」的冷启动方式模拟，并如实标注为同上下文复核/作者自检，不冒充独立验证 |
 
-## 工作包状态
+## 关键发现（缺陷，供修复与复核）
 
-| WP | 状态 | 备注 |
-|---|---|---|
-| WP1 跨模型独立调用 T01–T08 | IN_PROGRESS | 本轮开始 |
-| WP2 六项开放缺口 | TODO | CQ011/128/083/080/098/100 |
-| WP3 20份核心母版独立复核 | TODO | |
-| WP4 95职责/75文档收束 | TODO | |
-| WP5 真实项目（特宝/KL003/Impella） | TODO | |
-| WP6 复杂统计研究 | TODO | R 可用 |
-| WP7 Master 修复 | TODO | |
-| WP8 冗余清理 | TODO | |
-| WP9 回归与资格判断 | TODO | |
+- **G41** R 4.6.0 本机 `z < -qnorm(alpha)` 比较异常（改用显式阈值）。
+- **G42** `ifelse(arm==1, r1, r0)` 标量返回 bug → 导致方差失真（已在脚本修正）。
+- **G28** registry `PDC_Resource_References` 路径基准（仓库根 vs references）与 11 个 `#artifact-xxx` 锚点不存在 → Master 已加规则；registry 待独立复核后修。
+- **G01** `regulatory-requirements.csv` 缺 CN01 条目。
+- 其余 G01–G46 见 `audit/pdc/phase3/WP1/WP2/WP4/WP6/WP7/WP8` 记录。
 
-## 关键已读
+## 下一步（需他人/授权）
 
-- `audit/pdc/PDC_FINAL_REPORT.md`：Phase II 状态、14 项 PDC 资源与责任表、T01–T14 调用记录、资格边界（T2 72 / T3 23 / T4-T5 0）。
-- `audit/pdc/OPEN_ISSUES.csv`：PDC-01..12、PDC-ASTRA-10/40/42/44/64/69。
-- `skills/rws-competency/SKILL.md` + `references/authoring.md`（75 文档需求导航 + 14 特定交付路由）。
-- `questions/v3_1/CQ_MASTER_REGISTRY.jsonl`：148 CQ，qualification 全 pending。
-- `skills/rws-competency/references/document-template-registry.csv`：95 行、32 列、PDC_Specific_Delivery_Routes 18 条路由。
+1. 具名专业人员复核六资源与 20 母版（解除 CONDITIONAL_CLOSE）。
+2. 可直连环境重核中国官方原件。
+3. 真实项目授权（G0–G5）、KL003 原始资料、香港数据合法路径。
+4. 独立下游上下文（B/C）复验；授权后触发 Actions。
 
-## 下一步（本会话继续执行，无需等待）
+## TASK INBOX
 
-1. WP1：8 项独立自然语言任务（T01–T08），记录原始指令、读取版本、选择理由、产物、缺口。
-2. WP2：CQ011 等六项定向研究（先逐项读现有 REVIEW.md 全文 + OPEN 条件）。
-3. 其余 WP 依次推进。
+（ChatGPT 可通过在本段追加指令并提交到 `pdc-phase3-deepseek` 分支下达后续任务。）
