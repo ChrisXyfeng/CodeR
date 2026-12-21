@@ -248,3 +248,11 @@
 - 子代理 `indep-check-wp8` 独立重算：43 重复组、84 archive 候选、全 HOLD、**删除 0**、53 cited / 31 uncited、独立引用复查 107 hits → **PASS**。
 - 主会话复核：基线后 68 提交、deleted files = 0。
 - 提交 `22c8bb3`；存档 `validation/phase3-wp8/WP8_INDEPENDENT_CHECK.md`。
+
+
+## Round 24（TEBAO 稿独立检查 + receipt 更新）
+
+- 子代理 `indep-check-tebao`：TEBAO 前期链审核稿 **SOUND**（范围/授权/审批/验证点均 PASS；4 措辞弱项）。
+- RWS 存档 `Project/TEBAO/pdc-phase3/TEBAO_PREANALYSIS_INDEPENDENT_CHECK.md`（RWS `b6c7bf5`）。
+- canonical receipt 记录 WP4/5/7/8 独立检查 + deletions 0 + 68 commits。
+- 提交：RWS `b6c7bf5`；rws-competency `1f4a9fd` + WP9 report。
