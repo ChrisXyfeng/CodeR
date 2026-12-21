@@ -64,6 +64,8 @@
 - POST /repos/ChrisXyfeng/CodeR/forks → **403 Resource not accessible by personal access token**
 - push 含 .github/workflows/* 的提交 → **remote rejected: refusing to allow a Personal Access Token to create or update workflow ... without workflow scope**
 → GitHub Actions 在线运行归档、fork/PR 路径本轮均不可用（token 无 workflow/Actions 写权限；有 admin/push 但只限仓库内容）。
+- 空提交探测（1c97563）：推送到 pdc-phase3-deepseek 未产生任何 Actions run（只有 master 路径触发）；结合 workflow 文件被拒，确认无法从本分支触发在线 R 归档。
+
 ## 下一步（需他人/授权）
 
 1. 具名专业人员复核六资源与 20 母版（解除 CONDITIONAL_CLOSE）。
