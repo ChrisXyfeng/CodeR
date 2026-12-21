@@ -214,3 +214,10 @@
 - **WP3：20/20 行经独立 AI 上下文抽查**（14/14 新候选 + 6/6 继承母版）。
 - 提交：`43f96f7` `db96d04` + receipt 更新；存档 5 份 WP3_INDEPENDENT_SPOTCHECK*.md。
 - 状态：CONDITIONAL GO（受控内部）；T2=72/T3=23/T4-T5=0；人类专业复核 OPEN。
+
+
+## Round 19（可达性再测）
+
+- CDE 首页 200（真实 80KB）但所有子页 202 反爬 JS 挑战；NMPA 412；CMDE 202；FDA 302；cnpharm CN05 PDF 200。
+- 结论：**中国官方指导原则正文仍不可直接取得**；FDA 草案页面 302。已记入 WP2 记录。
+- 提交 `efedaeb`。
