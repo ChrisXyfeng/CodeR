@@ -153,3 +153,10 @@
 - misclassification 行（作者 0.050）：子代理按"差分误分类（仅 treated）"得 0.303（不同模型）；主会话复算对称翻转 0.0485/0.059、FP-only 两臂 0.0545 → **作者数字成立**；登记：misclassification 情景须显式说明对称/差分。
 - 证据 `validation/phase3-wp6/independent_recalc_r10/`；提交 `b1b46b1` `37b2a3a` `68abe66`。
 - **WP6 两个案例均获独立数值重算确认**（Case B 于 round 9；Case A 于 round 10）。
+
+
+## Round 11（JSON 规则同步 + 远端证据核查）
+
+- `EXTERNAL_BORROWING_DECISION_RULES.json` 从 v0.3 → v0.5，与 md 同步：11 gates（增 prior-data conflict 可操作规则、borrowing cap 规则、ESS 类别+时点、正值性诊断、OC 门控范围、route 去重）、hard rules 增 8 条；提交 `c7f05c8`。
+- 远端证据核查：rws-competency 27 个文件 + RWS 5 个 + CodeR 3 个 = 35 文件全部在远程分支可读。
+- 回归 24/24 PASS。
