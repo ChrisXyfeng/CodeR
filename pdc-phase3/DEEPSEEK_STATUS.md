@@ -221,3 +221,10 @@
 - CDE 首页 200（真实 80KB）但所有子页 202 反爬 JS 挑战；NMPA 412；CMDE 202；FDA 302；cnpharm CN05 PDF 200。
 - 结论：**中国官方指导原则正文仍不可直接取得**；FDA 草案页面 302。已记入 WP2 记录。
 - 提交 `efedaeb`。
+
+
+## Round 20（WP4 独立 AI 数字核对）
+
+- 子代理 `indep-check-wp4` 用 Python 独立重算 WP4 的 8 项数字 → **全部一致**（95 行、75 视图、95 活动 owner、283 support token、无重复、18 路由行、draft-owner≠duty-owner 恰 10）。
+- 附注：18 路由行 = 20 route 对象（FFP-53/MONITOR 各 2）；已在 WP4 加单位澄清。
+- 提交 `71c0543` + 澄清；存档 `validation/phase3-wp2/WP4_INDEPENDENT_CHECK.md`。
