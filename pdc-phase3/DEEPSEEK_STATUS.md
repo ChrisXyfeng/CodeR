@@ -191,3 +191,11 @@
 - VALIDATION_RECEIPT `phase_iii`：last_commit cace7c0；wp1_independent_context 8/8；wp6_independent_recalc；wp8_rounds。
 - WP9 报告加 WP1 8/8 独立检查注；canonical audit 与报告一致。提交 `1674a87` + 后续。
 - **最终状态**：CONDITIONAL GO（受控内部）；T2=72/T3=23/T4-T5=0；剩余阻断=人类签审/CN原文/项目授权/Actions scope/少量阈值。
+
+
+## Round 16（WP3 独立抽查 9/20）
+
+- 两个子代理独立抽查 WP3 表 20 行中的 9 行（#7/#8/#10 + #9/#11/#12/#13/#14/#15）→ **PASS**（无阻断性错误）；
+- 子代理用 R 4.6.0 复算 #12 样本量算例 99/臂 0.8035266、98/臂 0.7995559 ✓；
+- Minor M1/M2 已加"v0.2 读法澄清"；存档 WP3_INDEPENDENT_SPOTCHECK(_B).md。
+- 提交：`b08426d` `4e53560` + 措辞修；**仅 9/20 行抽查**，其余 11 行为作者自检。
