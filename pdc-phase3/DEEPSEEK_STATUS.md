@@ -228,3 +228,10 @@
 - 子代理 `indep-check-wp4` 用 Python 独立重算 WP4 的 8 项数字 → **全部一致**（95 行、75 视图、95 活动 owner、283 support token、无重复、18 路由行、draft-owner≠duty-owner 恰 10）。
 - 附注：18 路由行 = 20 route 对象（FFP-53/MONITOR 各 2）；已在 WP4 加单位澄清。
 - 提交 `71c0543` + 澄清；存档 `validation/phase3-wp2/WP4_INDEPENDENT_CHECK.md`。
+
+
+## Round 21（WP7 Master 修复独立核查）
+
+- 子代理 `indep-check-wp7` 只读 WP7 记录 + SKILL.md → **PASS**：六组修复全部实际存在（Capacity check、路径/锚点、DERIVE reviewed_version_hash、变更可见性、RESUME 字段、文档三链接）；"Pure Skill: no Router, CLI, Python or R required" 逐字保留未被矛盾；无 vendor 假设；单一 Master；无 overreach。
+- 主会话重跑 regression_master_check.js → 24/24 PASS 复核（exit 0）。
+- 提交 `b339ed3`；存档 `audit/pdc/phase3/WP7_INDEPENDENT_CHECK.md`。
