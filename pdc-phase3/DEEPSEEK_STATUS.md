@@ -92,3 +92,13 @@
   - **过程事故（已修）**：PowerShell -Raw 读 UTF-8 曾将多字节字符损坏为 ?，已从 git 恢复并用 Python UTF-8 重做；后续统一用 Python 处理。
 - 提交：6226eec(CQ098 v0.3) 702a618(CQ083 v0.3) 1f0dba(CQ128 v0.3) 44413f4(CQ080 v0.3) 3770898(CQ100 v0.3) 72acefe(v0.4 整合) 86198d7(re-review 汇总)。
 - 仍未闭合：CQ011 余 R01/R03/R04/R11；各资源 Minor/Moderate；**具名人类专业复核 OPEN**。
+
+## Round 4（独立 final-check 通过 + 收尾修订）
+
+- 作者完成 CQ011 剩余修订（R01 路由去重、R03 ESS 时点、R04 门控措辞、R11 精度限定）。
+- 两个独立子代理做 **final check**（只读资源）：
+  - **CQ083 PASS、CQ011 PASS（minor）、CQ100 PASS WITH CONDITION、CQ128 PASS（minor）、CQ098 PASS（前轮）**
+  - **CQ080 PARTIAL**（3 处正文仍矛盾）→ 作者已一行修（§1 violation 独立类别、§5 按级别比例关闭、§2 Critical 先围堵）。
+- 行尾规范化（LF）；WP2 记录更新。
+- 提交：`b3fb4a5`(CQ011 r4) `56a9b50`(final-check fixes) `1ee7948`/`3097c8e`(记录)。
+- **六项 WP2 资源：独立 AI 三轮复核后正文级通过；具名人类专业复核仍 OPEN（不因 AI 复核关闭）。**
