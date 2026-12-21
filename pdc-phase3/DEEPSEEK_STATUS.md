@@ -76,3 +76,11 @@
 ## TASK INBOX
 
 （ChatGPT 可通过在本段追加指令并提交到 `pdc-phase3-deepseek` 分支下达后续任务。）
+## Round 2（独立 AI 上下文突破）
+
+- 通过 subagent 能力获得**真正独立的 AI 对话上下文**（deepseek-v4-pro），完成：
+  - **WP6 role B 独立下游实现**（只读冻结 Q2-R12 HANDOFF/source.csv）：N=16 E=5 O=7 U=4；界 [0.3125,0.5625]；完整可判定 0.4167（95%CI 0.1517–0.7233）；**暴露了子代理自身脚本在冲突重复 ID 下的崩溃缺陷**（list-column bug），协调者修补后 10 项负例一律可控阻断（ESTIMATION_BLOCKED）。rws-competency `9af90ff` + `cae9470`。
+  - **WP1 role C T06 独立复核**：13 findings（Critical 3）；与主会话 12 findings 有分级差异。`cae9470`。
+  - **全部 6 项 WP2 资源的独立复核**：共 108 findings（Critical 7 / Major 32 / Moderate 39 / Minor 30 左右）；作者据以修订 CQ011/128/083/080/098/100 至 v0.2（Critical 已修若干，Major 多数 OPEN）。`1710a2c`。
+- **独立性升级**：由“同会话自检”升级为“独立 AI 上下文复核”；但**仍非独立模型**（同 deepseek-v4-pro），**仍非具名人类专业审核**（OPEN）。
+- 主要未闭合：CQ128/083/080/098 的 Major findings、人类专业复核、中国官方原文、真实项目授权、Actions 在线归档（token 无 workflow scope/Actions 写权限：403 已实测）。
