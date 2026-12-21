@@ -256,3 +256,10 @@
 - RWS 存档 `Project/TEBAO/pdc-phase3/TEBAO_PREANALYSIS_INDEPENDENT_CHECK.md`（RWS `b6c7bf5`）。
 - canonical receipt 记录 WP4/5/7/8 独立检查 + deletions 0 + 68 commits。
 - 提交：RWS `b6c7bf5`；rws-competency `1f4a9fd` + WP9 report。
+
+
+## Round 25（收尾快照）
+
+- 新增 `audit/pdc/phase3/PHASE3_CLOSEOUT.md`：WP1–WP9 完成状态 + 独立检查汇总 + 剩余外部阻断 + 最终判定 CONDITIONAL GO。
+- 状态：**所有可执行工作完成并三仓提交**；剩余 OPEN_ISSUES 均为外部阻断（人类签审/CN 原文/项目授权/Actions）。
+- 提交：见 rws-competency 最新 HEAD。
