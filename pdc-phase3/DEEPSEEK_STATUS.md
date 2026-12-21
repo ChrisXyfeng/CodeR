@@ -263,3 +263,14 @@
 - 新增 `audit/pdc/phase3/PHASE3_CLOSEOUT.md`：WP1–WP9 完成状态 + 独立检查汇总 + 剩余外部阻断 + 最终判定 CONDITIONAL GO。
 - 状态：**所有可执行工作完成并三仓提交**；剩余 OPEN_ISSUES 均为外部阻断（人类签审/CN 原文/项目授权/Actions）。
 - 提交：见 rws-competency 最新 HEAD。
+
+## Phase VI（Cross-Platform Integration & Real-Project Readiness）— DeepSeek V4 Pro
+
+- 分支：rws-competency `validation/pdc-phase6-deepseek-20261221`（自 Phase V Astra 32ee1e0）；RWS `validation/pdc-phase6-deepseek-20261221`。
+- WP1 整合：线性含 Phase III/IV/V；III→IV 131、IV→V 199；缺失 0；11 重复日志组。
+- WP2：7/7 独立 DeepSeek 上下文（CREATE DGP / DERIVE SAP / CREATE Mapping / UPDATE 终点 / REVIEW / PACKAGE / RESUME）。
+- WP3：R 4.6.0 Windows 跨版本复算 Phase V R 4.5.0 Debian：OC 解析 6dp 一致；数据 N45/E14/O13/U18、样本量 196→231、仿真 A/B、变更 A/B/C 一致；MNAR 未复算；真正跨平台未做。
+- WP4：RWS 合并三项目 Phase V 分支 + 新增 Phase VI 纸面准备（TEBAO 验收/权限/G0；KL003/Impella readiness）。
+- WP5：P5-SCI-EXT OPEN（Astra Extra High 建议）；P5-PLATFORM PARTIAL_OPEN；P5-FINAL-HUMAN OPEN；P5-LEGACY RETAINED；6 项范围 OPEN。
+- WP6：50/50 PASS（WP6 回归）；24/24 ALL PASS（Phase III）；R 4.6.0 3 脚本 exit 0。
+- 资格：CONDITIONAL（内部/合成）；NO V1.0；T 不变；具名批准 0。
