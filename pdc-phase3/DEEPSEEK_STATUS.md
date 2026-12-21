@@ -102,3 +102,10 @@
 - 行尾规范化（LF）；WP2 记录更新。
 - 提交：`b3fb4a5`(CQ011 r4) `56a9b50`(final-check fixes) `1ee7948`/`3097c8e`(记录)。
 - **六项 WP2 资源：独立 AI 三轮复核后正文级通过；具名人类专业复核仍 OPEN（不因 AI 复核关闭）。**
+
+
+## Round 5（按指令 §9 更新 canonical 审计状态）
+
+- 更新 `audit/pdc/PDC_FINAL_REPORT.md`（追加 Phase III 执行状态节）、`audit/pdc/OPEN_ISSUES.csv`（+6 行：PDC-R3-HUMAN/MAJOR/ACTIONS/CN/PROJECT/DOWNSTREAM）、`audit/pdc/VALIDATION_RECEIPT.json`（新增 phase_iii 节）。
+- 提交 `ebbda39`（rws-competency）；行尾已统一 LF；回归 24/24 PASS。
+- canonical 状态：**CONDITIONAL GO（受控内部）**；T2=72/T3=23/T4-T5=0；阻断：人类签审、中国官方原文、项目授权、Actions scope、minor 残留。
