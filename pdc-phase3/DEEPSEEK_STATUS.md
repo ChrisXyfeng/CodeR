@@ -145,3 +145,11 @@
 - 证据存 `validation/phase3-wp6/independent_recalc_r9/`（VERDICT.md、RECALC.md、caseB_indep.R、brute_force_exact.R）；WP6 记录加仲裁节。
 - Case A 未被重算（仍为作者自测）；独立 **模型** 复核仍 OPEN。
 - 提交：`c386cd2` `0328b77`。
+
+
+## Round 10（Case A 独立重算）
+
+- 子代理 indep-recalc-casea 重算 Case A：NULL unadj 0.051（作者 0.050）/ adj 0.053（0.053）/ ALT 0.839-0.847（0.840-0.851）/ SD 0.0424-0.0414（0.0421-0.0415）——**全部复现**。
+- misclassification 行（作者 0.050）：子代理按"差分误分类（仅 treated）"得 0.303（不同模型）；主会话复算对称翻转 0.0485/0.059、FP-only 两臂 0.0545 → **作者数字成立**；登记：misclassification 情景须显式说明对称/差分。
+- 证据 `validation/phase3-wp6/independent_recalc_r10/`；提交 `b1b46b1` `37b2a3a` `68abe66`。
+- **WP6 两个案例均获独立数值重算确认**（Case B 于 round 9；Case A 于 round 10）。
