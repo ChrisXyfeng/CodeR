@@ -279,3 +279,15 @@
 - rws-competency `validation/pdc-phase6-deepseek-20261221`: `3aeb02e` WP1 → `f5b1134`/`45db381`/`28e9807` WP3 → `dbcb6a1` WP2 → `ecf0afd` WP5/WP6 → `6d2230e` canonical → `b06195f` → `81a4cc1` WP1 addendum (HEAD).
 - RWS `validation/pdc-phase6-deepseek-20261221`: `dd5ddf3` → `f331c0e` merges → `8fd2b9d` WP4 Phase VI prep (HEAD).
 - Final regressions: WP6 50/50 PASS; Phase III 24/24 ALL PASS; R 4.6.0 3 scripts exit 0.
+
+## CDMQ V1.0（Core Document Master Qualification）— DeepSeek V4 Pro
+
+- rws-competency `validation/cdmq-v1-deepseek-20261221`（自 Phase VI 81a4cc1）；RWS `validation/cdmq-v1-deepseek-20261221`（bfede2b）。
+- 30 核心母版（20 继承 + 10 建议：6 新资源 CQ008/CQ002/CQ073/CQ094/CQ095/CQ010 + 4 复用接入 CQ011/CQ128/CQ100/CQ080）；注册表 12 路由接入（26→ routes：14 BOUNDED + 12 CDMQ_CORE_MASTER_LINKED）；authoring.md 12 行更新。
+- 75 视图全覆盖；95 行/148 CQ/31 WF/72 T2/23 T3 不变；无删除；SOURCE_TRACE 167 行（148 targeted + 19 SOURCE_OPEN）；设计适用性 30×21 矩阵。
+- WP6：5 个自然语言 Master 调用全部正确路由（TFL/证据缺口/可比性/QC/简报）。
+- WP9：QMP（11 自创规则）/ops（8）/change（11）/可比性（12）/借用（12）可用有界；**TFL+SAP→R 失败（exit1，无结果）**；B/H 未执行。
+- WP10 作者评分：25 类 90–94.9，5 类 80–89.9（需实质修订），非独立评分。
+- 回归：CDMQ 25/25；Phase III 24/24；Phase VI 50/50。
+- 提交：`6ca7701`（资源+接线）→ `98ac371`（audit/canonical）；RWS `bfede2b`。
+- 资格：CONDITIONAL 内部；NO V1.0；具名批准 0。
