@@ -52,6 +52,11 @@
 - **G01** `regulatory-requirements.csv` 缺 CN01 条目。
 - 其余 G01–G46 见 `audit/pdc/phase3/WP1/WP2/WP4/WP6/WP7/WP8` 记录。
 
+## Round 1 补充（2026-12-21 续行）
+
+- **独立下游执行（同执行者新实现）**：alidation/phase3-wp6/independent_downstream/（rws-competency e9f20b4）——仅读冻结 Q2-R12 HANDOFF/source.csv，独立编写 R 实现；N=16 E=5 O=7 U=4，界 [0.3125,0.5625]，完整可判定 0.4167 (95%CI 0.1517–0.7233)；10/10 负例通过；事后与历史 author reference Y 16/16 一致。**仍非第二独立 AI 上下文 → "独立上下文" OPEN。**
+- 记录更新：udit/pdc/phase3/WP6_STATISTICAL_VALIDATION.md @ 41ac106。
+
 ## 下一步（需他人/授权）
 
 1. 具名专业人员复核六资源与 20 母版（解除 CONDITIONAL_CLOSE）。
