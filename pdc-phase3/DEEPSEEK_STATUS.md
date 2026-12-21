@@ -168,3 +168,11 @@
 - WP9 报告 + canonical VALIDATION_RECEIPT 同步记录。
 - 提交：`6e83ad6` `98a8a40`(LF) `8a0602c`。
 - 状态汇总：CONDITIONAL_CLOSE_AI_REVIEWED ×6；BLOCKED ×3（Actions、CN原文、项目授权）；其余 HISTORICAL。
+
+
+## Round 13（WP1 T07/T08 独立 AI 上下文检查）
+
+- 子代理 `indep-check-t07`：T07 PACKAGE 输出 **SOUND**（25 项 PASS；放行 NOT RELEASED/条件性；无越权；关键前期文件齐全）。
+- 子代理 `indep-check-t08`：T08 RESUME 输出 **SOUND WITH MINOR FIXES**（下一动作仅文档改 SAP 补竞争风险；无越权/虚假批准；restart record 完整）。
+- 存档 `validation/phase3-test-only/independent_context_r2/T07_CHECK.md`、`T08_CHECK.md`；WP1 记录更新；提交 `0aa49f7` `81f013e`。
+- **WP1 独立 AI 上下文检查：T06（13 findings）、T07（SOUND）、T08（SOUND minor）——已有 3/8 项获独立上下文验证。**
