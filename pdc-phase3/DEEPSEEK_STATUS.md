@@ -184,3 +184,10 @@
 - 存档 `validation/phase3-test-only/independent_context_r2/T0x_CHECK.md` ×8；WP1 记录更新。
 - 提交：`c676f94`（T03/T05）→ 本轮后续提交（T01/T02/T04 汇总）。
 - **WP1：8/8 输出经独立 AI 上下文复核**；仍非具名人类签审。
+
+
+## Round 15（canonical 同步）
+
+- VALIDATION_RECEIPT `phase_iii`：last_commit cace7c0；wp1_independent_context 8/8；wp6_independent_recalc；wp8_rounds。
+- WP9 报告加 WP1 8/8 独立检查注；canonical audit 与报告一致。提交 `1674a87` + 后续。
+- **最终状态**：CONDITIONAL GO（受控内部）；T2=72/T3=23/T4-T5=0；剩余阻断=人类签审/CN原文/项目授权/Actions scope/少量阈值。
