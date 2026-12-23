@@ -13,3 +13,4 @@ write.csv(data.frame(mean=mean(x), variance=var(x), exact_ci_lo=ci[1], exact_ci_
 writeLines(capture.output(sessionInfo()), "stat-compute/out/sessionInfo.txt")
 cat("R smoke test passed\n")
 source("stat-compute/econ-synthetic.R")
+source("stat-compute/access-synthetic.R")
